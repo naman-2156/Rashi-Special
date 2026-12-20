@@ -118,28 +118,17 @@ p{
 
 <body>
 
-<div class="music" onclick="toggleMusic()">
-🎵 special song for special girl hehe
-</div>
-
 <div class="secret" onclick="alert('ok now you really need to give me 10 😌')">
 oh you found it?
 </div>
 
-<!-- MUSIC -->
-<audio id="music" loop>
-
-<!-- CHANGE SONG NAME HERE -->
-<source src="song.mp3" type="audio/mpeg">
-
-</audio>
 
 <!-- ================= SECTION 1 ================= -->
 
 <div class="section">
 
   <!-- 1 -->
-  <div class="bg" style="background-image:url('1.jpg');"></div>
+  <div class="bg" style="background-image:url('1.jpeg');"></div>
 
   <div class="content">
 
@@ -160,7 +149,7 @@ oh you found it?
 <div class="section">
 
   <!-- 2 -->
-  <div class="bg" style="background-image:url('2.jpg');"></div>
+  <div class="bg" style="background-image:url('2.jpeg');"></div>
 
   <div class="content">
 
@@ -194,7 +183,7 @@ oh you found it?
 <div class="section">
 
   <!-- 3 -->
-  <div class="bg" style="background-image:url('3.jpg');"></div>
+  <div class="bg" style="background-image:url('3.jpeg');"></div>
 
   <div class="content">
 
@@ -222,7 +211,7 @@ oh you found it?
 <div class="section">
 
   <!-- 4 -->
-  <div class="bg" style="background-image:url('4.jpg');"></div>
+  <div class="bg" style="background-image:url('4.jpeg');"></div>
 
   <div class="content">
 
@@ -256,7 +245,7 @@ oh you found it?
 <div class="section">
 
   <!-- 5 -->
-  <div class="bg" style="background-image:url('5.jpg');"></div>
+  <div class="bg" style="background-image:url('5.jpeg');"></div>
 
   <div class="content">
     
@@ -289,42 +278,6 @@ oh you found it?
 
 </div>
 
-
-
-
-</div>
-
-<script>
-
-const sections = document.querySelectorAll('.section');
-
-window.addEventListener('scroll', ()=>{
-
- sections.forEach(sec=>{
-
-  const top = sec.getBoundingClientRect().top;
-
-  if(top < window.innerHeight - 100){
-    sec.classList.add('show');
-  }
-
- })
-
-});
-
-function toggleMusic(){
-
- const music=document.getElementById('music');
-
- if(music.paused){
-   music.play();
- } else {
-   music.pause();
- }
-
-}
-
-</script>
 
 </body>
 </html>
