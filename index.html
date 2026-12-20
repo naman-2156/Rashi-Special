@@ -7,6 +7,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Rashi Special 🌸</title>
+  <div class="subtitle">
+  a little something made just for you ♡
+</div>
+  .subtitle {
+  color: #ffc4d6;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
 
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 
@@ -160,6 +170,58 @@ p {
 
 }
 
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ffb6c9;
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatHeart 8s linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+  
+// FLOATING HEARTS
+
+function createHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.innerHTML = '♡';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+  heart.style.animationDuration = (6 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 11000);
+}
+
+setInterval(createHeart, 900);
+
 </style>
 
 </head>
@@ -169,9 +231,8 @@ p {
 <!-- SECRET MESSAGE -->
 
 <div class="secret"
-onclick="alert('ok now you really need to give me 10 😌')">
-
-oh you found it?
+onclick="alert('Hehe, you deserve a little extra effort, Rashi ji 🌷 and I deserve your insta and snap hehe')"
+♡ psst... you found my little secret ♡
 
 </div>
 
@@ -371,6 +432,64 @@ oh you found it?
 </div>
 
 
+<!-- ================= FINAL SECTION ================= -->
+
+<div class="section">
+
+  <div class="bg"
+  style="background-image:url('./5.jpeg');">
+  </div>
+
+  <div class="content ending">
+
+    <h2>And that's a little something for you ♡</h2>
+
+    <p>
+      I don't know what the future holds,
+      but I'm genuinely glad our paths crossed.
+
+      <br><br>
+
+      Here's to more conversations,
+      silly moments, cute dates
+      and hopefully lots of memories together.
+
+      <br><br>
+
+      Take care, Rashi ji.
+
+      <br><br>
+
+      Made with a little extra effort,
+      just for you. 🌷
+    </p>
+
+    <div class="ending-heart">♡</div>
+
+  </div>
+
+</div>
+
+  .ending {
+  text-align: center;
+  margin: auto;
+}
+
+.ending-heart {
+  font-size: 45px;
+  color: #ffb6c9;
+  margin-top: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
 <!-- ================= ANIMATIONS ================= -->
 
 <script>
@@ -403,4 +522,3 @@ window.addEventListener('load', revealSections);
 </body>
 
 </html>
-```
