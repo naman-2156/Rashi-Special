@@ -1,125 +1,178 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Rashi Special 🌸</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
 
-*{
-  box-sizing:border-box;
+/* GENERAL */
+
+* {
+  box-sizing: border-box;
 }
 
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-  margin:0;
-  font-family:'Outfit',sans-serif;
-  color:white;
-  overflow-x:hidden;
-  background:black;
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: black;
 }
 
-.section{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:50px 7%;
-  position:relative;
-  opacity:0;
-  transform:translateY(40px);
-  transition:all 1s ease;
+/* SECTIONS */
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 7%;
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+  isolation: isolate;
 }
 
-.section.show{
-  opacity:1;
-  transform:translateY(0);
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.bg{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
+/* BACKGROUND IMAGES */
 
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 
-  filter:brightness(0.4);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
-  z-index:0;
+  filter: brightness(0.55);
+
+  z-index: -1;
 }
 
-.content{
-  position:relative;
-  z-index:1;
-  max-width:900px;
+/* TEXT BOX */
 
-  background:rgba(0,0,0,0.35);
-  padding:30px;
-  border-radius:25px;
-  backdrop-filter:blur(8px);
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+
+  padding: 30px;
+  border-radius: 25px;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
 }
 
-h1,h2{
-  font-family:'Cinzel',serif;
-  font-size:clamp(30px,7vw,60px);
-  margin-bottom:20px;
+/* HEADINGS */
+
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(30px, 7vw, 60px);
+  margin-bottom: 20px;
+  line-height: 1.3;
 }
 
-p{
-  font-size:clamp(16px,4vw,22px);
-  line-height:1.9;
+/* PARAGRAPHS */
+
+p {
+  font-size: clamp(16px, 4vw, 22px);
+  line-height: 1.9;
+  font-weight: 300;
 }
 
-.music{
-  position:fixed;
-  top:15px;
-  right:15px;
-  background:black;
-  padding:10px 15px;
-  border-radius:20px;
-  cursor:pointer;
-  z-index:10;
-  font-size:14px;
+/* SECRET MESSAGE */
+
+.secret {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  font-size: 12px;
+  opacity: 0.6;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.3s ease;
 }
 
-.secret{
-  position:fixed;
-  bottom:15px;
-  right:15px;
-  font-size:12px;
-  opacity:0.5;
-  cursor:pointer;
+.secret:hover {
+  opacity: 1;
 }
 
-@media(max-width:768px){
+/* MOBILE RESPONSIVENESS */
 
-  .section{
-    padding:40px 6%;
+@media(max-width:768px) {
+
+  .section {
+    padding: 40px 6%;
+    min-height: 100vh;
   }
 
-  .content{
-    padding:22px;
+  .content {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  h1, h2 {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+}
+
+/* SMALLER PHONES */
+
+@media(max-width:380px) {
+
+  .section {
+    padding: 30px 5%;
+  }
+
+  .content {
+    padding: 18px;
   }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<div class="secret" onclick="alert('ok now you really need to give me 10 😌')">
+<!-- SECRET MESSAGE -->
+
+<div class="secret"
+onclick="alert('ok now you really need to give me 10 😌')">
+
 oh you found it?
+
 </div>
 
 
@@ -127,151 +180,190 @@ oh you found it?
 
 <div class="section">
 
-  <!-- 1 -->
-  <div class="bg" style="background-image:url('1.jpeg');"></div>
+  <div class="bg"
+  style="background-image:url('./1.jpeg');">
+  </div>
 
   <div class="content">
 
     <h1>Hello Rashi ji ;)</h1>
 
     <p>
+
       Apke liye special ek naya page banaya hai along with new changes....
+
       <br><br>
+
       So here you go ji.
+
     </p>
 
   </div>
 
 </div>
 
+
 <!-- ================= SECTION 2 ================= -->
 
 <div class="section">
 
-  <!-- 2 -->
-  <div class="bg" style="background-image:url('2.jpeg');"></div>
+  <div class="bg"
+  style="background-image:url('./2.jpeg');">
+  </div>
 
   <div class="content">
 
     <h2>Let’s start simple</h2>
 
     <p>
+
       Since you know few things here I'll share other things now
+
       <br><br>
 
       Favorite hindi movie- Sonu ke Titu ki Sweety
+
       <br><br>
 
       Favorite gujarati song- Ghoome ghoome jaaye
+
       <br><br>
 
       Fav person- Maybeeeee you hehe (I mean in future)
+
       <br><br>
 
       Things I make really good- almost sab aflatoon banta hai but more better is dessert 😌
+
       <br><br>
 
       Another fav thing to do - gaming or watching series
+
     </p>
 
   </div>
 
 </div>
 
+
 <!-- ================= SECTION 3 ================= -->
 
 <div class="section">
 
-  <!-- 3 -->
-  <div class="bg" style="background-image:url('3.jpeg');"></div>
+  <div class="bg"
+  style="background-image:url('./3.jpeg');">
+  </div>
 
   <div class="content">
 
     <h2>What I liked in you so far 😁</h2>
 
     <p>
+
       1. The way you are on same page as me in terms of yearning
+
       <br><br>
 
       2. Being on same page as me - looking for something serious
+
       <br><br>
 
       3. The way you did make me flustered several times in single night my goodness
+
       <br><br>
 
       4. The way you were concerned about my sleep (ha matlab ek hi text tha but still haha)
+
     </p>
 
   </div>
 
 </div>
+
 
 <!-- ================= SECTION 4 ================= -->
 
 <div class="section">
 
-  <!-- 4 -->
-  <div class="bg" style="background-image:url('4.jpeg');"></div>
+  <div class="bg"
+  style="background-image:url('./4.jpeg');">
+  </div>
 
   <div class="content">
 
-    <h2>What I would like to do if we get along </h2>
+    <h2>What I would like to do if we get along</h2>
 
     <p>
+
       I'd love to take you out for pav-bhaji date....uske baad shaam ko we can watch sunset at peace bridge.
+
       <br><br>
 
       We can have a late night walk (hand in hand hehe) listening to kk
+
       <br><br>
 
       Going for late night ice creams or "desserts" made by me jaise aapko chahiye
+
       <br><br>
 
       we can play games on my ps5....a coop game jisme 2 log khel sake
+
       <br><br>
 
       You can help me explore calgary...
+
       <br><br>
 
       Go on super cute dates...share earphones...twinning...shopping together...many morrrrrreeeee
+
     </p>
 
   </div>
 
 </div>
+
 
 <!-- ================= SECTION 5 ================= -->
 
 <div class="section">
 
-  <!-- 5 -->
-  <div class="bg" style="background-image:url('5.jpeg');"></div>
+  <div class="bg"
+  style="background-image:url('./5.jpeg');">
+  </div>
 
   <div class="content">
-    
 
     <h2>Little things which makes me happy</h2>
 
     <p>
+
       Acting all goofy without being judged and accepted T_T
+
       <br><br>
 
       Bolo....aap bolo 😭😭😭 Main legit poore din sununga aapko mujhe bohot hi mazzzaaa aayega yawr.
+
       <br><br>
 
       Watching the movie or series I recommend.
+
       <br><br>
 
       Making me feel included wherever you go or do.
+
       <br><br>
 
       Something I noticed girls like- hanging purse on my shoulder when you give it to me.
+
       <br><br>
 
       Driving with one hand, good hygiene, smelling good, well groomed.
+
       <br><br>
 
-     Yes Just tell me ask me order me what you want I'll get it for you madamji
+      Yes Just tell me ask me order me what you want I'll get it for you madamji
+
     </p>
 
   </div>
@@ -279,5 +371,36 @@ oh you found it?
 </div>
 
 
+<!-- ================= ANIMATIONS ================= -->
+
+<script>
+
+const sections = document.querySelectorAll('.section');
+
+function revealSections() {
+
+  sections.forEach(sec => {
+
+    const top = sec.getBoundingClientRect().top;
+
+    if (top < window.innerHeight - 100) {
+
+      sec.classList.add('show');
+
+    }
+
+  });
+
+}
+
+window.addEventListener('scroll', revealSections);
+
+window.addEventListener('load', revealSections);
+
+</script>
+
+
 </body>
+
 </html>
+```
